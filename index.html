@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In2IT EBS ResourceHub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#121E3B;--white:#FFFFFF;--lb:#94B8D0;--ab:#3F75A3;--pb:#A3CBE6;--mg:#5A6478;--ow:#F7F8FA;--sand:#C1BC9C;--fn:'Newsreader',serif;--fi:'IBM Plex Sans','Calibri',sans-serif;--r:8px;--rl:12px}
+body{font-family:var(--fi);background:var(--ow);color:var(--navy);min-height:100vh;font-size:14px}
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:224px;min-width:224px;background:var(--navy);display:flex;flex-direction:column;overflow-y:auto}
+.sb-logo{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sb-tagline{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:6px}
+.nav-sec{font-size:9px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:14px 20px 5px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;color:rgba(255,255,255,0.6);cursor:pointer;font-size:13px;border-left:3px solid transparent;transition:all 0.15s;user-select:none}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:#fff}
+.nav-item.active{background:rgba(148,184,208,0.13);color:var(--pb);border-left-color:var(--lb);font-weight:500}
+.nav-item i{font-size:16px;flex-shrink:0}
+.sb-footer{margin-top:auto;padding:14px 20px;border-top:1px solid rgba(255,255,255,0.08)}
+.user-pill{display:flex;align-items:center;gap:10px}
+.user-av{width:32px;height:32px;border-radius:50%;background:var(--ab);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+.user-nm{font-size:12px;color:rgba(255,255,255,0.75);font-weight:500}
+.user-rl{font-size:10px;color:rgba(255,255,255,0.35)}
+.logout-btn{margin-top:9px;width:100%;padding:7px;background:rgba(255,255,255,0.07);border:none;border-radius:var(--r);color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;font-family:var(--fi)}
+.logout-btn:hover{background:rgba(255,255,255,0.13);color:#fff}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--white);border-bottom:1px solid rgba(18,30,59,0.1);padding:0 26px;height:54px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.page-title{font-family:var(--fn);font-size:20px;font-weight:700;color:var(--navy)}
+.page-title em{font-style:italic;color:var(--ab)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.tb-badge{background:var(--ow);border:1px solid rgba(18,30,59,0.1);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--mg);display:flex;align-items:center;gap:5px}
+.ai-btn{background:var(--navy);color:#fff;border:none;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:var(--fi)}
+.ai-btn:hover{background:var(--ab)}
+.content{flex:1;overflow-y:auto;padding:22px 26px;background:var(--ow)}
+.card{background:var(--white);border:1px solid rgba(18,30,59,0.08);border-radius:var(--rl);padding:20px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:7px}
+.card-title i{font-size:16px;color:var(--ab)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:22px}
+.mc{background:var(--white);border:1px solid rgba(18,30,59,0.08);border-radius:var(--rl);padding:15px 17px}
+.ml{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--mg);margin-bottom:5px}
+.mv{font-family:var(--fn);font-size:26px;font-weight:700;color:var(--navy);line-height:1}
+.mbadge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;margin-top:4px}
+.bs{background:#e6f4ea;color:#1a7f37}.bw{background:#fff3cd;color:#856404}.bd{background:#fde8e8;color:#a32d2d}.bi{background:#e6f0f8;color:var(--ab)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}
+.dt{width:100%;border-collapse:collapse}
+.dt th{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--mg);padding:0 11px 9px;text-align:left}
+.dt td{padding:9px 11px;font-size:13px;color:var(--navy);border-top:1px solid rgba(18,30,59,0.06)}
+.dt tr:hover td{background:var(--ow)}
+.pill{display:inline-flex;align-items:center;background:rgba(63,117,163,0.09);color:var(--ab);border-radius:10px;padding:2px 8px;font-size:11px;font-weight:500;margin:1px}
+.p-sap{background:rgba(18,30,59,0.08);color:var(--navy)}.p-bench{background:#fff3cd;color:#856404}
+.p-green{background:#e6f4ea;color:#1a7f37}.p-red{background:#fde8e8;color:#a32d2d}.p-blue{background:#e6f0f8;color:var(--ab)}
+.pw{background:rgba(18,30,59,0.07);border-radius:4px;height:6px}
+.pf{border-radius:4px;height:6px;transition:width 0.3s}
+.pb2{background:var(--ab)}.pw2{background:#e9a318}.pr2{background:#e24b4a}.pg2{background:#22a06b}
+.ur{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.un{font-size:12px;color:var(--navy);min-width:115px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub{flex:1}.up{font-size:12px;font-weight:600;min-width:36px;text-align:right}
+.ai-panel{background:var(--navy);border-radius:var(--rl);padding:20px;color:#fff;margin-bottom:16px}
+.ai-title{font-family:var(--fn);font-size:15px;font-weight:700;color:var(--lb);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ai-ins{background:rgba(255,255,255,0.06);border-left:2px solid var(--lb);border-radius:0 6px 6px 0;padding:9px 13px;margin-bottom:7px;font-size:12px;color:rgba(255,255,255,0.85);line-height:1.5}
+.ai-ins strong{color:var(--pb)}
+.ai-chat{display:flex;gap:8px;margin-top:12px}
+.ai-chat input{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:8px 15px;color:#fff;font-size:13px;font-family:var(--fi);outline:none}
+.ai-chat input::placeholder{color:rgba(255,255,255,0.35)}
+.ai-chat button{background:var(--lb);border:none;border-radius:20px;padding:8px 16px;color:var(--navy);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fi)}
+.ai-chat button:disabled{opacity:0.5;cursor:default}
+.ai-resp{margin-top:11px;background:rgba(255,255,255,0.08);border-radius:8px;padding:10px 13px;font-size:13px;color:rgba(255,255,255,0.9);line-height:1.6}
+.di{display:flex;align-items:flex-start;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(18,30,59,0.06)}
+.di:first-child{border-top:none;padding-top:0}
+.di-nm{font-size:13px;font-weight:500;color:var(--navy)}.di-mt{font-size:11px;color:var(--mg);margin-top:2px}
+.pdot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.d-red{background:#e24b4a}.d-amb{background:#e9a318}.d-grn{background:#22a06b}
+.auth-ov{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:9999}
+.auth-card{background:var(--white);border-radius:var(--rl);padding:34px 38px;width:440px;max-width:95vw;max-height:92vh;overflow-y:auto}
+.auth-logo{text-align:center;margin-bottom:22px}
+.reg-title{font-family:var(--fn);font-size:24px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.reg-title em{font-style:italic;color:var(--ab)}
+.reg-sub{font-size:13px;color:var(--mg);margin-bottom:20px}
+.fg{margin-bottom:14px}
+.fl{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:5px;display:block}
+.fi2,.fs{width:100%;padding:9px 11px;border:1px solid rgba(18,30,59,0.2);border-radius:var(--r);font-size:13px;font-family:var(--fi);color:var(--navy);outline:none;background:#fff}
+.fi2:focus,.fs:focus{border-color:var(--ab);box-shadow:0 0 0 3px rgba(63,117,163,0.1)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.sub-btn{width:100%;padding:11px;background:var(--navy);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--fi);margin-top:6px}
+.sub-btn:hover{background:var(--ab)}
+.reg-ft{text-align:center;margin-top:14px;font-size:12px;color:var(--mg)}
+.reg-lk{color:var(--ab);cursor:pointer;font-weight:500}
+.ferr{color:#a32d2d;font-size:12px;margin-bottom:7px}
+.tab-bar{display:flex;border-bottom:2px solid rgba(18,30,59,0.08);margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:9px 15px;font-size:13px;color:var(--mg);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.15s;display:flex;align-items:center;gap:5px}
+.tab:hover{color:var(--navy)}.tab.active{color:var(--navy);font-weight:600;border-bottom-color:var(--ab)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:13px}
+.rc{background:var(--white);border:1px solid rgba(18,30,59,0.08);border-radius:var(--rl);padding:15px;cursor:pointer;transition:box-shadow 0.15s}
+.rc:hover{box-shadow:0 4px 16px rgba(18,30,59,0.1)}
+.rc-nm{font-size:13px;font-weight:600;color:var(--navy);margin-top:9px}
+.rc-rl{font-size:11px;color:var(--mg);margin-bottom:7px}
+.srch{display:flex;gap:9px;align-items:center;background:var(--white);border:1px solid rgba(18,30,59,0.12);border-radius:24px;padding:8px 15px;margin-bottom:18px}
+.srch input{flex:1;border:none;outline:none;font-size:13px;color:var(--navy);font-family:var(--fi);background:transparent}
+.srch i{color:var(--mg);font-size:16px}
+.fb{padding:4px 10px;border-radius:12px;border:1px solid rgba(18,30,59,0.14);background:transparent;color:var(--mg);cursor:pointer;font-size:11px;font-weight:500;font-family:var(--fi);transition:all 0.15s}
+.fb.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modal-ov{position:fixed;inset:0;background:rgba(18,30,59,0.6);display:flex;align-items:center;justify-content:center;z-index:999}
+.modal-bx{background:var(--white);border-radius:var(--rl);padding:26px;width:540px;max-width:95vw;max-height:88vh;overflow-y:auto}
+.modal-ttl{font-family:var(--fn);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.modal-x{cursor:pointer;color:var(--mg);font-size:22px;background:none;border:none;line-height:1}
+.modal-x:hover{color:var(--navy)}
+.al{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-radius:var(--r);margin-bottom:8px;font-size:12px;line-height:1.5}
+.al i{margin-top:1px;flex-shrink:0}
+.al-w{background:#fff8e6;border-left:3px solid #e9a318;color:#5a3e00}
+.al-d{background:#fde8e8;border-left:3px solid #e24b4a;color:#5a0000}
+.al-i{background:#e6f0f8;border-left:3px solid var(--ab);color:#0a3050}
+.al-s{background:#e6f4ea;border-left:3px solid #22a06b;color:#0a3020}
+.divider{height:1px;background:rgba(18,30,59,0.07);margin:14px 0}
+.chart-w{position:relative;width:100%;height:200px}
+.btn-p{padding:8px 15px;background:var(--navy);color:#fff;border:none;border-radius:var(--r);cursor:pointer;font-size:13px;font-family:var(--fi);font-weight:500}
+.btn-p:hover{background:var(--ab)}
+.btn-s{padding:8px 15px;background:var(--ow);color:var(--navy);border:1px solid rgba(18,30,59,0.15);border-radius:var(--r);cursor:pointer;font-size:13px;font-family:var(--fi);font-weight:500}
+.btn-s:hover{background:rgba(18,30,59,0.05)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-dan{background:#fde8e8;color:#a32d2d;border:1px solid #f5c6c6;border-radius:var(--r);padding:5px 11px;font-size:12px;cursor:pointer;font-family:var(--fi)}
+.btn-dan:hover{background:#f7b8b8}
+.btn-suc{background:#e6f4ea;color:#1a7f37;border:1px solid #b8dfc4;border-radius:var(--r);padding:5px 11px;font-size:12px;cursor:pointer;font-family:var(--fi)}
+.btn-suc:hover{background:#c8ecd4}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;flex-shrink:0}
+.notif{background:#e24b4a;color:#fff;border-radius:50%;width:17px;height:17px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:4px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:11px 20px;border-radius:var(--r);font-size:13px;font-weight:500;z-index:10000;box-shadow:0 4px 20px rgba(18,30,59,0.3)}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.sidebar{width:60px;min-width:60px}.nav-item span,.sb-tagline,.user-nm,.user-rl,.logout-btn{display:none}.nav-item{padding:12px;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+
+const {useState,useEffect,useRef} = React;
+const h = React.createElement;
+
+/* LOGO - inline SVG data URIs */
+function Logo({variant,height}){
+  height = height||34;
+  var mark, word, sub;
+  if(variant==='navy'){
+    mark='#121E3B'; word='#121E3B'; sub='#3F75A3';
+  } else if(variant==='white'){
+    mark='#FFFFFF'; word='#FFFFFF'; sub='rgba(255,255,255,0.7)';
+  } else {
+    mark='#A3CBE6'; word='#A3CBE6'; sub='#7AAAC4';
+  }
+  // MARK (pixel-exact from logo): 2x2 grid, each cell has the light-blue
+  // triangle in its UPPER-RIGHT (right-angle at top-right, diagonal hyp).
+  // Cell=28, gap=3 → mark 59x59.
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64">'
+    // TL cell — upper-right triangle
+    +'<polygon points="0,0 28,0 28,28" fill="'+mark+'"/>'
+    // TR cell — upper-right triangle
+    +'<polygon points="31,0 59,0 59,28" fill="'+mark+'"/>'
+    // BL cell — upper-right triangle
+    +'<polygon points="0,31 28,31 28,59" fill="'+mark+'"/>'
+    // BR cell — upper-right triangle
+    +'<polygon points="31,31 59,31 59,59" fill="'+mark+'"/>'
+    // WORDMARK: In2IT EBS
+    +'<text x="70" y="39" font-family="IBM Plex Sans,Calibri,sans-serif" font-size="30" font-weight="700" fill="'+word+'">In2IT EBS</text>'
+    // DESCRIPTOR: Converged Intelligence
+    +'<text x="71" y="56" font-family="IBM Plex Sans,Calibri,sans-serif" font-size="8.5" font-weight="500" fill="'+sub+'" letter-spacing="3.5">CONVERGED INTELLIGENCE</text>'
+    +'</svg>';
+  var uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  return h('img',{src:uri,style:{height:height,width:'auto',display:'block'},'aria-label':'In2IT EBS - Converged Intelligence'});
+}
+
+/* DATA */
+var initEmps = [
+  {id:1, name:'Arjun Sharma',   role:'SAP S4HANA Architect',      dept:'Platform',util:95, bench:false,skills:['SAP S4HANA','FICO','SD'],   exp:9, loc:'Bengaluru',project:'Tata Steel ERP',    status:'allocated',rating:4.8,join:'2016-03',empId:'EBS001',grade:'L4'},
+  {id:2, name:'Priya Nair',     role:'Salesforce Lead',           dept:'Digital', util:0,  bench:true, skills:['Salesforce','Apex','LWC'], exp:6, loc:'Mumbai',   project:null,                 status:'bench',    rating:4.5,join:'2019-07',empId:'EBS002',grade:'L3'},
+  {id:3, name:'Rajesh Menon',   role:'Workday Consultant',        dept:'Platform',util:80, bench:false,skills:['Workday','HCM','Payroll'],  exp:7, loc:'Hyderabad',project:'HDFC HR Transform',  status:'allocated',rating:4.3,join:'2018-02',empId:'EBS003',grade:'L3'},
+  {id:4, name:'Sneha Patel',    role:'SuccessFactors Specialist', dept:'Advisory',util:60, bench:false,skills:['SuccessFactors','EC'],       exp:5, loc:'Pune',     project:'Mahindra SF Rollout',status:'partial',  rating:4.6,join:'2020-01',empId:'EBS004',grade:'L2'},
+  {id:5, name:'Vikram Singh',   role:'SAP FICO Consultant',       dept:'Platform',util:0,  bench:true, skills:['SAP FICO','GL','AR','AP'], exp:8, loc:'Delhi',    project:null,                 status:'bench',    rating:4.1,join:'2017-05',empId:'EBS005',grade:'L3'},
+  {id:6, name:'Ananya Roy',     role:'Digital Engineering Lead',  dept:'Digital', util:90, bench:false,skills:['React','Node.js','AWS'],    exp:7, loc:'Bengaluru',project:'ITC Digital Platform',status:'allocated',rating:4.9,join:'2018-11',empId:'EBS006',grade:'L3'},
+  {id:7, name:'Kiran Kumar',    role:'SAP SD Consultant',         dept:'Platform',util:70, bench:false,skills:['SAP SD','OTC','Pricing'],   exp:5, loc:'Chennai',  project:'Reliance Retail SAP',status:'allocated',rating:4.2,join:'2020-06',empId:'EBS007',grade:'L2'},
+  {id:8, name:'Deepa Krishnan', role:'Advisory Manager',          dept:'Advisory',util:85, bench:false,skills:['PMO','Change Mgmt'],       exp:10,loc:'Mumbai',   project:'BPCL Advisory',       status:'allocated',rating:4.7,join:'2015-09',empId:'EBS008',grade:'L5'},
+  {id:9, name:'Rohan Joshi',    role:'SAP MM Consultant',         dept:'Platform',util:0,  bench:true, skills:['SAP MM','Procurement'],    exp:4, loc:'Bengaluru',project:null,                 status:'bench',    rating:3.9,join:'2021-03',empId:'EBS009',grade:'L2'},
+  {id:10,name:'Meera Pillai',   role:'Salesforce Architect',      dept:'Digital', util:100,bench:false,skills:['Salesforce','MuleSoft'],   exp:11,loc:'Hyderabad',project:'Bajaj Finance CRM',   status:'allocated',rating:4.9,join:'2014-06',empId:'EBS010',grade:'L5'},
+  {id:11,name:'Aditya Verma',   role:'SAP Basis Admin',           dept:'Platform',util:50, bench:false,skills:['SAP Basis','HANA DB'],     exp:6, loc:'Pune',     project:'JSW Steel Support',   status:'partial',  rating:4.0,join:'2019-10',empId:'EBS011',grade:'L3'},
+  {id:12,name:'Kavita Reddy',   role:'Business Analyst',          dept:'Advisory',util:0,  bench:true, skills:['BPMN','Agile','UAT'],      exp:4, loc:'Bengaluru',project:null,                 status:'bench',    rating:4.2,join:'2021-07',empId:'EBS012',grade:'L2'}
+];
+var initProjects = [
+  {id:1,name:'Tata Steel ERP',         client:'Tata Steel',     platform:'SAP S4HANA',        phase:'Execution',start:'2024-11',end:'2025-09',staffed:8, needed:10,rev:4.2,status:'on-track',pm:'Deepa K.'},
+  {id:2,name:'HDFC HR Transform',      client:'HDFC Bank',      platform:'Workday',            phase:'Blueprint', start:'2025-01',end:'2025-07',staffed:4, needed:5, rev:1.8,status:'at-risk', pm:'Sneha P.'},
+  {id:3,name:'Bajaj Finance CRM',      client:'Bajaj Finance',  platform:'Salesforce',         phase:'Execution', start:'2024-09',end:'2025-06',staffed:5, needed:5, rev:2.6,status:'on-track',pm:'Meera P.'},
+  {id:4,name:'ITC Digital Platform',   client:'ITC Ltd',        platform:'Digital Engineering',phase:'UAT',       start:'2024-12',end:'2025-05',staffed:4, needed:4, rev:2.1,status:'on-track',pm:'Ananya R.'},
+  {id:5,name:'Mahindra SF Rollout',    client:'Mahindra',       platform:'SuccessFactors',     phase:'Config',    start:'2025-02',end:'2025-10',staffed:3, needed:4, rev:1.4,status:'at-risk', pm:'Rajesh M.'},
+  {id:6,name:'Reliance Retail SAP',    client:'Reliance Retail',platform:'SAP S4HANA',         phase:'Realise',   start:'2025-01',end:'2025-11',staffed:6, needed:7, rev:3.5,status:'on-track',pm:'Arjun S.'},
+  {id:7,name:'BPCL Advisory',          client:'BPCL',           platform:'Advisory',           phase:'Assess',    start:'2025-03',end:'2025-08',staffed:2, needed:2, rev:0.9,status:'on-track',pm:'Deepa K.'},
+  {id:8,name:'JSW Steel Support',      client:'JSW Steel',      platform:'SAP S4HANA',         phase:'Support',   start:'2024-07',end:'2025-12',staffed:3, needed:3, rev:1.6,status:'on-track',pm:'Aditya V.'}
+];
+var initDemands = [
+  {id:1,project:'Tata Steel ERP',   role:'SAP PP Consultant',            skills:['SAP PP','MRP'],       priority:'high',    needed_by:'2025-06-01',duration:'4 months',filled:false},
+  {id:2,project:'HDFC HR Transform',role:'Workday Integration Specialist',skills:['Workday','Studio'],  priority:'critical',needed_by:'2025-05-15',duration:'3 months',filled:false},
+  {id:3,project:'Mahindra SF Rollout',role:'SuccessFactors LMS Consultant',skills:['SuccessFactors','LMS'],priority:'medium',needed_by:'2025-07-01',duration:'5 months',filled:false},
+  {id:4,project:'New Prospect - NTPC',role:'SAP FICO Lead',              skills:['SAP FICO','CO','COPA'],priority:'high',    needed_by:'2025-06-15',duration:'6 months',filled:false}
+];
+var SKILLS_DATA = [
+  {name:'SAP S4HANA',count:8,demand:5},{name:'SAP FICO',count:4,demand:3},
+  {name:'Salesforce',count:3,demand:2},{name:'Workday',count:2,demand:2},
+  {name:'SuccessFactors',count:2,demand:2},{name:'SAP MM',count:2,demand:1},
+  {name:'SAP SD',count:3,demand:2},{name:'SAP PP',count:0,demand:2},
+  {name:'Digital Engg.',count:2,demand:1},{name:'MuleSoft',count:1,demand:2}
+];
+var AI_INS = [
+  {id:1,text:'<strong>4 consultants</strong> on bench 15+ days. Revenue at risk: <strong>&#8377;18.4L/mo</strong>. Match to HDFC & NTPC demands immediately.',icon:'ti-alert-triangle'},
+  {id:2,text:'<strong>SAP PP & APO</strong> absent from skills pool. 2 open demands require this. Recommend L&D sprint or lateral hire by June 2025.',icon:'ti-school'},
+  {id:3,text:'<strong>Q3 FY25</strong> capacity gap forecast: 12 FTEs short. Recommend 4 new hires in MM/PP/WM specialisations.',icon:'ti-chart-line'},
+  {id:4,text:'<strong>Vikram Singh</strong> (SAP FICO, 8yr) is <strong>87% match</strong> for NTPC FICO Lead demand. Recommend immediate nomination.',icon:'ti-user-check'}
+];
+var TS_ROWS = [
+  {emp:'Arjun Sharma',  proj:'Tata Steel ERP',    days:[8,8,8,8,7],st:'submitted'},
+  {emp:'Rajesh Menon',  proj:'HDFC HR Transform', days:[8,8,6,8,8],st:'approved'},
+  {emp:'Sneha Patel',   proj:'Mahindra SF Rollout',days:[4,6,4,4,4],st:'draft'},
+  {emp:'Ananya Roy',    proj:'ITC Digital Platform',days:[8,8,8,8,8],st:'approved'},
+  {emp:'Kiran Kumar',   proj:'Reliance Retail SAP',days:[8,7,8,8,7],st:'submitted'},
+  {emp:'Deepa Krishnan',proj:'BPCL Advisory',     days:[6,6,6,6,6],st:'approved'}
+];
+var DEMO_USERS = [
+  {email:'admin@in2it.com',   pw:'admin123',  name:'Admin User',    role:'Admin',            dept:'Platform',loc:'Bengaluru'},
+  {email:'rm@in2it.com',      pw:'rm123',     name:'Ravi Mohan',    role:'Resource Manager', dept:'Platform',loc:'Bengaluru'},
+  {email:'delivery@in2it.com',pw:'del123',    name:'Shalini Kapoor',role:'Delivery Head',    dept:'Advisory',loc:'Mumbai'},
+  {email:'hr@in2it.com',      pw:'hr123',     name:'Neha Iyer',     role:'HR Manager',       dept:'HR',      loc:'Hyderabad'},
+  {email:'finance@in2it.com', pw:'fin123',    name:'Alok Saxena',   role:'Finance Manager',  dept:'Finance', loc:'Pune'}
+];
+
+/* HELPERS */
+function inits(name){ return (name||'').split(' ').map(function(w){return w[0];}).slice(0,2).join(''); }
+function Av(props){
+  var name=props.name,size=props.size||36,bg=props.bg||'var(--navy)';
+  return h('div',{className:'av',style:{width:size,height:size,background:bg,fontSize:Math.round(size*0.34)}},inits(name));
+}
+function SBadge(props){
+  var s=props.status;
+  var m={allocated:'p-green Allocated',bench:'p-bench On Bench',partial:'p-blue Part Alloc.','on-track':'p-green On Track','at-risk':'p-bench At Risk',submitted:'p-blue Submitted',approved:'p-green Approved',draft:'p-bench Draft',completed:'p-sap Completed'};
+  var parts=(m[s]||'p-sap '+s).split(' ');
+  var cls=parts[0], lbl=parts.slice(1).join(' ');
+  return h('span',{className:'pill '+cls},lbl);
+}
+function UBar(props){
+  var p=props.pct;
+  var c=p===0?'pr2':p>=90?'pw2':'pb2';
+  return h('div',{className:'pw'},h('div',{className:'pf '+c,style:{width:p+'%'}}));
+}
+function Toast(props){
+  useEffect(function(){var t=setTimeout(props.onDone,2500);return function(){clearTimeout(t);};},[]);
+  return h('div',{className:'toast'},props.msg);
+}
+
+/* AUTH */
+function AuthScreen(props){
+  var onAuth=props.onAuth;
+  var _s=useState('login'); var mode=_s[0],setMode=_s[1];
+  var _f=useState({name:'',email:'',password:'',role:'Resource Manager',dept:'Platform',loc:'Bengaluru'});
+  var form=_f[0],setForm=_f[1];
+  var _e=useState(''); var err=_e[0],setErr=_e[1];
+  function handle(ev){var n=ev.target.name,v=ev.target.value;setForm(function(f){var x=Object.assign({},f);x[n]=v;return x;});}
+  function submit(ev){
+    ev.preventDefault();
+    if(!form.email||!form.password){setErr('Email and password required.');return;}
+    if(mode==='login'){
+      var demo=null;
+      for(var i=0;i<DEMO_USERS.length;i++){if(DEMO_USERS[i].email===form.email&&DEMO_USERS[i].pw===form.password){demo=DEMO_USERS[i];break;}}
+      if(demo){setErr('');onAuth(demo);return;}
+      setErr('Invalid credentials. Try admin@in2it.com / admin123');
+    } else {
+      if(!form.name){setErr('Full name required.');return;}
+      setErr('');onAuth(Object.assign({},form,{id:Date.now()}));
+    }
+  }
+  return h('div',{className:'auth-ov'},
+    h('div',{className:'auth-card'},
+      h('div',{className:'auth-logo'},h(Logo,{variant:'navy',height:46})),
+      h('div',{className:'reg-title'},mode==='login'?h('span',null,'Welcome ',h('em',null,'back')):h('span',null,'Create ',h('em',null,'account'))),
+      h('p',{className:'reg-sub'},mode==='login'?'Sign in to ResourceHub. Demo: admin@in2it.com / admin123':'Register to access the platform.'),
+      h('form',{onSubmit:submit},
+        mode==='register'&&h('div',null,
+          h('div',{className:'fg'},h('label',{className:'fl'},'Full Name *'),h('input',{className:'fi2',name:'name',placeholder:'Full name',value:form.name,onChange:handle})),
+          h('div',{className:'fr'},
+            h('div',{className:'fg'},h('label',{className:'fl'},'Role'),h('select',{className:'fs',name:'role',value:form.role,onChange:handle},['Admin','Resource Manager','Delivery Head','HR Manager','Finance Manager'].map(function(r){return h('option',{key:r},r);}))),
+            h('div',{className:'fg'},h('label',{className:'fl'},'Dept'),h('select',{className:'fs',name:'dept',value:form.dept,onChange:handle},['Platform','Digital','Advisory','HR','Finance'].map(function(r){return h('option',{key:r},r);})))
+          ),
+          h('div',{className:'fg'},h('label',{className:'fl'},'Location'),h('select',{className:'fs',name:'loc',value:form.loc,onChange:handle},['Bengaluru','Mumbai','Hyderabad','Pune','Delhi','Chennai'].map(function(r){return h('option',{key:r},r);})))
+        ),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Work Email *'),h('input',{className:'fi2',name:'email',type:'email',placeholder:'you@in2it.com',value:form.email,onChange:handle})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Password *'),h('input',{className:'fi2',name:'password',type:'password',placeholder:'Password',value:form.password,onChange:handle})),
+        err&&h('div',{className:'ferr'},err),
+        h('button',{type:'submit',className:'sub-btn'},mode==='login'?'Sign In \u2192':'Create Account \u2192')
+      ),
+      h('div',{className:'reg-ft'},
+        mode==='login'
+          ?h('span',null,"No account? ",h('span',{className:'reg-lk',onClick:function(){setMode('register');setErr('');}},   'Register'))
+          :h('span',null,"Have account? ",h('span',{className:'reg-lk',onClick:function(){setMode('login');setErr('');}},    'Sign in'))
+      )
+    )
+  );
+}
+
+/* AI PANEL */
+function AIPanel(){
+  var _q=useState('');var q=_q[0],setQ=_q[1];
+  var _r=useState('');var resp=_r[0],setResp=_r[1];
+  var _l=useState(false);var load=_l[0],setLoad=_l[1];
+  function ask(){
+    if(!q.trim())return;
+    setLoad(true);setResp('');
+    var ctx='You are the AI assistant for In2IT EBS ResourceHub, an AI-led Enterprise Transformation company (~250 consultants) on SAP S4HANA, SuccessFactors, Salesforce, Workday. 12 tracked employees, 4 on bench, 8 active projects, 4 open demands. Reply in 2-4 practical sentences.';
+    fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:ctx+'\n\nUser: '+q}]})})
+      .then(function(r){return r.json();})
+      .then(function(d){var blk=d.content&&d.content.find(function(b){return b.type==='text';});setResp(blk?blk.text:'No response.');setLoad(false);})
+      .catch(function(){setResp('Unable to reach AI. Check connectivity.');setLoad(false);});
+  }
+  return h('div',{className:'ai-panel'},
+    h('div',{className:'ai-title'},h('i',{className:'ti ti-brain','aria-hidden':'true'}),'AI Insights & Assistant'),
+    AI_INS.map(function(ins){return h('div',{key:ins.id,className:'ai-ins'},h('i',{className:'ti '+ins.icon,style:{marginRight:6},'aria-hidden':'true'}),h('span',{dangerouslySetInnerHTML:{__html:ins.text}}));}),
+    h('div',{className:'divider',style:{background:'rgba(255,255,255,0.1)'}}),
+    h('div',{style:{fontSize:12,color:'rgba(255,255,255,0.45)',marginBottom:7}},'Ask AI about your resource pool...'),
+    h('div',{className:'ai-chat'},
+      h('input',{placeholder:'e.g. Who can fill the NTPC FICO demand?',value:q,onChange:function(ev){setQ(ev.target.value);},onKeyDown:function(ev){if(ev.key==='Enter'&&!load)ask();}}),
+      h('button',{onClick:ask,disabled:load},load?'Thinking...':'Ask AI')
+    ),
+    resp&&h('div',{className:'ai-resp'},resp)
+  );
+}
+
+/* CHARTS */
+function UtilChart(){
+  var ref=useRef(null);var ch=useRef(null);
+  useEffect(function(){
+    if(!ref.current)return;
+    if(ch.current)ch.current.destroy();
+    ch.current=new Chart(ref.current.getContext('2d'),{type:'bar',data:{labels:['Nov','Dec','Jan','Feb','Mar','Apr','May'],datasets:[{label:'Billable %',data:[68,70,72,74,76,76,78],backgroundColor:'#3F75A3',borderRadius:4},{label:'Target',data:[80,80,80,80,80,80,80],type:'line',borderColor:'#C1BC9C',borderDash:[5,4],borderWidth:2,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:{color:'rgba(18,30,59,0.06)'},ticks:{color:'#5A6478',font:{size:10},callback:function(v){return v+'%';}}},x:{grid:{display:false},ticks:{color:'#5A6478',font:{size:10}}}}}});
+    return function(){if(ch.current)ch.current.destroy();};
+  },[]);
+  return h('div',{className:'chart-w'},h('canvas',{ref:ref,role:'img','aria-label':'Utilisation trend chart'}));
+}
+function PlatChart(){
+  var ref=useRef(null);var ch=useRef(null);
+  useEffect(function(){
+    if(!ref.current)return;
+    if(ch.current)ch.current.destroy();
+    ch.current=new Chart(ref.current.getContext('2d'),{type:'doughnut',data:{labels:['SAP S4HANA','Salesforce','Workday','SF','Digital','Advisory'],datasets:[{data:[48,16,12,10,8,6],backgroundColor:['#121E3B','#3F75A3','#94B8D0','#A3CBE6','#C1BC9C','#5A6478'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}});
+    return function(){if(ch.current)ch.current.destroy();};
+  },[]);
+  return h('div',{className:'chart-w',style:{height:160}},h('canvas',{ref:ref,role:'img','aria-label':'Platform distribution chart'}));
+}
+
+/* ALLOC MODAL */
+function AllocModal(props){
+  var emp=props.emp,projects=props.projects,onAllocate=props.onAllocate,onClose=props.onClose;
+  var _s=useState('');var sel=_s[0],setSel=_s[1];
+  var _u=useState(100);var util=_u[0],setUtil=_u[1];
+  return h('div',{className:'modal-ov',onClick:onClose},
+    h('div',{className:'modal-bx',style:{maxWidth:460},onClick:function(e){e.stopPropagation();}},
+      h('div',{className:'modal-ttl'},'Allocate: '+emp.name,h('button',{className:'modal-x',onClick:onClose},'\u00D7')),
+      h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:14,padding:'11px',background:'var(--ow)',borderRadius:'var(--r)'}},
+        h(Av,{name:emp.name,size:38}),
+        h('div',null,h('div',{style:{fontWeight:600,fontSize:13}},emp.role),h('div',{style:{fontSize:11,color:'var(--mg)'}},emp.dept+' \u00B7 '+emp.loc+' \u00B7 '+emp.exp+'yr exp'))
+      ),
+      h('div',{className:'fg'},
+        h('label',{className:'fl'},'Assign to Project *'),
+        h('select',{className:'fs',value:sel,onChange:function(ev){setSel(ev.target.value);}},
+          h('option',{value:''},'-- Select Project --'),
+          projects.map(function(p){return h('option',{key:p.id,value:p.id},p.name+' ('+p.platform+')');})
+        )
+      ),
+      h('div',{className:'fg'},
+        h('label',{className:'fl'},'Allocation: '+util+'%'),
+        h('input',{type:'range',min:10,max:100,step:10,value:util,onChange:function(ev){setUtil(Number(ev.target.value));},style:{width:'100%',marginTop:4}})
+      ),
+      h('div',{style:{display:'flex',gap:10,marginTop:6}},
+        h('button',{className:'btn-suc',style:{flex:1,padding:'9px'},onClick:function(){if(sel)onAllocate(emp.id,Number(sel),util);}},'\u2714 Confirm Allocation'),
+        h('button',{className:'btn-s',style:{flex:1},onClick:onClose},'Cancel')
+      )
+    )
+  );
+}
+
+/* DEALLOC MODAL */
+function DeallocModal(props){
+  var emp=props.emp,onDeallocate=props.onDeallocate,onClose=props.onClose;
+  var _r=useState('Project completed');var reason=_r[0],setReason=_r[1];
+  return h('div',{className:'modal-ov',onClick:onClose},
+    h('div',{className:'modal-bx',style:{maxWidth:420},onClick:function(e){e.stopPropagation();}},
+      h('div',{className:'modal-ttl'},'Deallocate Resource',h('button',{className:'modal-x',onClick:onClose},'\u00D7')),
+      h('div',{className:'al al-w',style:{marginBottom:14}},
+        h('i',{className:'ti ti-alert-triangle'}),
+        h('div',null,'This will move ',h('strong',null,emp.name),' to bench, freeing allocation from ',h('strong',null,emp.project||'current project'),'.')
+      ),
+      h('div',{className:'fg'},
+        h('label',{className:'fl'},'Reason'),
+        h('select',{className:'fs',value:reason,onChange:function(ev){setReason(ev.target.value);}},
+          ['Project completed','Scope reduction','Resource request','Performance','Other'].map(function(r){return h('option',{key:r},r);})
+        )
+      ),
+      h('div',{style:{display:'flex',gap:10,marginTop:6}},
+        h('button',{className:'btn-dan',style:{flex:1,padding:'9px'},onClick:function(){onDeallocate(emp.id,reason);}},'\u2190 Move to Bench'),
+        h('button',{className:'btn-s',style:{flex:1},onClick:onClose},'Cancel')
+      )
+    )
+  );
+}
+
+/* RESOURCE DETAIL MODAL */
+function ResourceModal(props){
+  var emp=props.emp,projects=props.projects,onAllocate=props.onAllocate,onDeallocate=props.onDeallocate,onClose=props.onClose,canEdit=props.canEdit;
+  var _a=useState(false);var showA=_a[0],setShowA=_a[1];
+  var _d=useState(false);var showD=_d[0],setShowD=_d[1];
+  return h('div',{className:'modal-ov',onClick:onClose},
+    h('div',{className:'modal-bx',onClick:function(e){e.stopPropagation();}},
+      h('div',{className:'modal-ttl'},emp.name,h('button',{className:'modal-x',onClick:onClose},'\u00D7')),
+      h('div',{style:{display:'flex',alignItems:'center',gap:14,marginBottom:16}},
+        h(Av,{name:emp.name,size:52,bg:emp.bench?'#e9a318':'var(--navy)'}),
+        h('div',null,
+          h('div',{style:{fontSize:15,fontWeight:600}},emp.role),
+          h('div',{style:{fontSize:13,color:'var(--mg)'}},emp.dept+' \u00B7 '+emp.loc),
+          h('div',{style:{fontSize:11,color:'var(--mg)',marginTop:2}},emp.empId+' \u00B7 Grade '+emp.grade),
+          h('div',{style:{marginTop:6}},h(SBadge,{status:emp.status}))
+        )
+      ),
+      h('div',{className:'divider'}),
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:14}},
+        [['Experience',emp.exp+' years'],['Rating','\u2B50 '+emp.rating],['Project',emp.project||'On Bench'],['Joined',emp.join]].map(function(kv){
+          return h('div',{key:kv[0]},h('div',{style:{fontSize:10,fontWeight:600,letterSpacing:'1px',textTransform:'uppercase',color:'var(--mg)',marginBottom:3}},kv[0]),h('div',{style:{fontSize:13,fontWeight:500}},kv[1]));
+        })
+      ),
+      h('div',{style:{marginBottom:14}},
+        h('div',{style:{fontSize:10,fontWeight:600,letterSpacing:'1px',textTransform:'uppercase',color:'var(--mg)',marginBottom:7}},'Skills'),
+        h('div',null,emp.skills.map(function(s){return h('span',{key:s,className:'pill'},s);}))
+      ),
+      h('div',null,
+        h('div',{style:{fontSize:10,fontWeight:600,letterSpacing:'1px',textTransform:'uppercase',color:'var(--mg)',marginBottom:7}},'Utilisation'),
+        h('div',{style:{display:'flex',alignItems:'center',gap:10}},
+          h('div',{style:{flex:1}},h(UBar,{pct:emp.util})),
+          h('div',{style:{fontSize:16,fontWeight:700,minWidth:42,textAlign:'right'}},emp.util+'%')
+        )
+      ),
+      canEdit&&h('div',null,
+        h('div',{className:'divider'}),
+        h('div',{style:{display:'flex',gap:10}},
+          !emp.bench&&h('button',{className:'btn-dan btn-sm',onClick:function(){setShowD(true);}},'\u2190 Deallocate'),
+          emp.bench&&h('button',{className:'btn-suc btn-sm',onClick:function(){setShowA(true);}},'\u2714 Allocate')
+        )
+      ),
+      showA&&h(AllocModal,{emp:emp,projects:projects,onAllocate:function(eid,pid,u){onAllocate(eid,pid,u);setShowA(false);onClose();},onClose:function(){setShowA(false);}}),
+      showD&&h(DeallocModal,{emp:emp,onDeallocate:function(eid,r){onDeallocate(eid,r);setShowD(false);onClose();},onClose:function(){setShowD(false);}})
+    )
+  );
+}
+
+/* DASHBOARD */
+function Dashboard(props){
+  var emps=props.emps,projects=props.projects,demands=props.demands;
+  var bench=emps.filter(function(x){return x.bench;}).length;
+  var platLeg=[['#121E3B','SAP S4HANA 48%'],['#3F75A3','Salesforce 16%'],['#94B8D0','Workday 12%'],['#A3CBE6','SF 10%'],['#C1BC9C','Digital 8%'],['#5A6478','Advisory 6%']];
+  var kpis=[['Total Resources','248','bi','+12 this quarter'],['Billable Util.','76%','bw','4% below target'],['On Bench',String(bench),'bd',bench>0?bench+' at risk':'All allocated'],['Active Projects',String(projects.length),'bw','2 at risk'],['Open Demands',String(demands.filter(function(d){return !d.filled;}).length),'bd','1 critical'],['Revenue FY25','\u20B918.1Cr','bs','\u25B2 22% YoY']];
+  return h('div',null,
+    h('div',{className:'mg'},
+      kpis.map(function(k){return h('div',{key:k[0],className:'mc'},h('div',{className:'ml'},k[0]),h('div',{className:'mv'},k[1]),h('span',{className:'mbadge '+k[2]},k[3]));})
+    ),
+    h(AIPanel),
+    h('div',{className:'grid2'},
+      h('div',{className:'card'},
+        h('div',{className:'card-hd'},
+          h('div',{className:'card-title'},h('i',{className:'ti ti-chart-bar','aria-hidden':'true'}),'Utilisation Trend'),
+          h('div',{style:{display:'flex',gap:12,alignItems:'center'}},
+            h('span',{style:{display:'flex',alignItems:'center',gap:5,fontSize:11,color:'var(--mg)'}},h('span',{style:{width:10,height:10,borderRadius:2,background:'#3F75A3',display:'inline-block'}}),' Actual'),
+            h('span',{style:{display:'flex',alignItems:'center',gap:5,fontSize:11,color:'var(--mg)'}},h('span',{style:{width:14,height:2,background:'#C1BC9C',display:'inline-block'}}),' Target 80%')
+          )
+        ),
+        h(UtilChart)
+      ),
+      h('div',{className:'card'},
+        h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-cpu','aria-hidden':'true'}),'By Platform')),
+        h(PlatChart),
+        h('div',{style:{display:'flex',flexWrap:'wrap',gap:7,marginTop:10}},
+          platLeg.map(function(pl){return h('span',{key:pl[1],style:{display:'flex',alignItems:'center',gap:4,fontSize:10,color:'var(--mg)'}},h('span',{style:{width:8,height:8,borderRadius:2,background:pl[0],display:'inline-block'}}),pl[1]);})
+        )
+      )
+    ),
+    h('div',{className:'grid2'},
+      h('div',{className:'card'},
+        h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-alert-circle','aria-hidden':'true'}),'Bench Risk Alerts')),
+        emps.filter(function(x){return x.bench;}).map(function(emp){
+          return h('div',{key:emp.id,className:'al al-w',style:{marginBottom:8}},
+            h(Av,{name:emp.name,size:28,bg:'#e9a318'}),
+            h('div',null,h('div',{style:{fontWeight:600,fontSize:12}},emp.name),h('div',{style:{fontSize:11,marginTop:2}},emp.role+' \u00B7 '+emp.loc+' \u00B7 '+emp.exp+'yr'),h('div',{style:{marginTop:4}},emp.skills.slice(0,3).map(function(s){return h('span',{key:s,className:'pill'},s);})))
+          );
+        })
+      ),
+      h('div',{className:'card'},
+        h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-flame','aria-hidden':'true'}),'Open Demands')),
+        demands.filter(function(d){return !d.filled;}).map(function(d){
+          return h('div',{key:d.id,className:'di'},
+            h('div',null,h('div',{className:'di-nm'},d.role),h('div',{className:'di-mt'},d.project+' \u00B7 Due '+d.needed_by),h('div',{style:{marginTop:4}},d.skills.map(function(s){return h('span',{key:s,className:'pill p-sap'},s);}))),
+            h('div',{className:'pdot '+(d.priority==='critical'?'d-red':d.priority==='high'?'d-amb':'d-grn')})
+          );
+        })
+      )
+    )
+  );
+}
+
+/* RESOURCES */
+function Resources(props){
+  var emps=props.emps,projects=props.projects,onAllocate=props.onAllocate,onDeallocate=props.onDeallocate,canEdit=props.canEdit;
+  var _s=useState('');var search=_s[0],setSearch=_s[1];
+  var _f=useState('all');var filt=_f[0],setFilt=_f[1];
+  var _sel=useState(null);var sel=_sel[0],setSel=_sel[1];
+  var filtered=emps.filter(function(emp){
+    var q=search.toLowerCase();
+    var mt=!q||emp.name.toLowerCase().includes(q)||emp.role.toLowerCase().includes(q)||emp.skills.some(function(s){return s.toLowerCase().includes(q);})||emp.loc.toLowerCase().includes(q);
+    return mt&&(filt==='all'||emp.status===filt);
+  });
+  return h('div',null,
+    h('div',{className:'srch'},
+      h('i',{className:'ti ti-search','aria-hidden':'true'}),
+      h('input',{placeholder:'Search by name, skill, role, location\u2026',value:search,onChange:function(ev){setSearch(ev.target.value);}}),
+      ['all','allocated','bench','partial'].map(function(f){return h('button',{key:f,className:'fb'+(filt===f?' active':''),onClick:function(){setFilt(f);}},f==='all'?'All':f.charAt(0).toUpperCase()+f.slice(1));})
+    ),
+    h('div',{style:{fontSize:11,color:'var(--mg)',marginBottom:12}},filtered.length+' of '+emps.length+' resources'),
+    h('div',{className:'rg'},
+      filtered.map(function(emp){
+        return h('div',{key:emp.id,className:'rc',onClick:function(){setSel(emp);}},
+          h(Av,{name:emp.name,size:40,bg:emp.bench?'#e9a318':'var(--navy)'}),
+          h('div',{className:'rc-nm'},emp.name),
+          h('div',{className:'rc-rl'},emp.role),
+          h(UBar,{pct:emp.util}),
+          h('div',{style:{marginTop:7}},h(SBadge,{status:emp.status}))
+        );
+      })
+    ),
+    sel&&h(ResourceModal,{emp:sel,projects:projects,onAllocate:onAllocate,onDeallocate:onDeallocate,onClose:function(){setSel(null);},canEdit:canEdit})
+  );
+}
+
+/* PROJECTS */
+function ProjectsPage(props){
+  var projects=props.projects,demands=props.demands,emps=props.emps,onFillDemand=props.onFillDemand;
+  var _t=useState('projects');var tab=_t[0],setTab=_t[1];
+  var _me=useState(null);var matchEmps=_me[0],setMatchEmps=_me[1];
+  var _md=useState(null);var matchDemand=_md[0],setMatchDemand=_md[1];
+  function findMatch(d){
+    var matched=emps.filter(function(emp){return emp.bench&&d.skills.some(function(s){return emp.skills.includes(s);});});
+    setMatchEmps(matched);setMatchDemand(d);
+  }
+  return h('div',null,
+    h('div',{className:'tab-bar'},
+      [['projects','Active Projects'],['demands','Demand Pipeline']].map(function(tv){return h('div',{key:tv[0],className:'tab'+(tab===tv[0]?' active':''),onClick:function(){setTab(tv[0]);}},tv[1]);})
+    ),
+    tab==='projects'
+      ?h('div',{className:'card'},
+          h('table',{className:'dt'},
+            h('thead',null,h('tr',null,['Project','Client','Platform','Phase','Staffed/Need','Revenue','Status','PM'].map(function(c){return h('th',{key:c},c);}))),
+            h('tbody',null,projects.map(function(p){
+              return h('tr',{key:p.id},
+                h('td',null,h('span',{style:{fontWeight:500}},p.name)),
+                h('td',null,p.client),
+                h('td',null,h('span',{className:'pill p-sap'},p.platform)),
+                h('td',null,h('span',{className:'pill'},p.phase)),
+                h('td',null,p.staffed+' / '+p.needed,p.staffed<p.needed&&h('span',{style:{color:'#e24b4a',marginLeft:5,fontSize:10}},'\u26A0 gap')),
+                h('td',null,'\u20B9'+p.rev+'Cr'),
+                h('td',null,h(SBadge,{status:p.status})),
+                h('td',null,h('span',{style:{fontSize:12}},p.pm))
+              );
+            }))
+          )
+        )
+      :h('div',null,
+          demands.map(function(d){
+            return h('div',{key:d.id,className:'card',style:{marginBottom:13}},
+              h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:12}},
+                h('div',null,
+                  h('div',{style:{fontSize:15,fontWeight:600,marginBottom:4}},d.role),
+                  h('div',{style:{fontSize:12,color:'var(--mg)',marginBottom:7}},d.project+' \u00B7 Needed by '+d.needed_by+' \u00B7 '+d.duration),
+                  h('div',null,d.skills.map(function(s){return h('span',{key:s,className:'pill'},s);}))
+                ),
+                h('div',{style:{textAlign:'right',flexShrink:0}},
+                  h('span',{className:'pill '+(d.filled?'p-green':d.priority==='critical'?'p-red':d.priority==='high'?'p-bench':'p-blue')},d.filled?'FILLED':d.priority.toUpperCase()),
+                  !d.filled&&h('div',{style:{marginTop:9}},h('button',{className:'btn-p btn-sm',onClick:function(){findMatch(d);}},'\uD83D\uDD0D Find Match'))
+                )
+              )
+            );
+          }),
+          matchDemand&&matchEmps!==null&&h('div',{className:'modal-ov',onClick:function(){setMatchEmps(null);setMatchDemand(null);}},
+            h('div',{className:'modal-bx',onClick:function(e){e.stopPropagation();}},
+              h('div',{className:'modal-ttl'},'AI Match: '+matchDemand.role,h('button',{className:'modal-x',onClick:function(){setMatchEmps(null);setMatchDemand(null);}},'\u00D7')),
+              matchEmps.length===0
+                ?h('div',{className:'al al-d'},h('i',{className:'ti ti-x'}),h('div',null,'No bench resources match. Consider hiring or reskilling.'))
+                :matchEmps.map(function(emp){
+                    return h('div',{key:emp.id,style:{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'11px 0',borderTop:'1px solid rgba(18,30,59,0.06)'}},
+                      h('div',{style:{display:'flex',alignItems:'center',gap:10}},
+                        h(Av,{name:emp.name,size:36,bg:'#22a06b'}),
+                        h('div',null,h('div',{style:{fontWeight:600,fontSize:13}},emp.name),h('div',{style:{fontSize:11,color:'var(--mg)'}},emp.role+' \u00B7 '+emp.exp+'yr'),h('div',{style:{marginTop:3}},emp.skills.map(function(s){return h('span',{key:s,className:'pill'},s);})))
+                      ),
+                      h('button',{className:'btn-suc btn-sm',onClick:function(){if(onFillDemand)onFillDemand(matchDemand.id,emp.id);setMatchEmps(null);setMatchDemand(null);}},'\u2714 Nominate')
+                    );
+                  })
+            )
+          )
+        )
+  );
+}
+
+/* UTILISATION */
+function Utilisation(props){
+  var emps=props.emps;
+  var depts=[{d:'Platform (SAP)',n:7,u:64,b:2},{d:'Digital Engineering',n:3,u:63,b:1},{d:'Advisory',n:2,u:85,b:1}];
+  return h('div',null,
+    h('div',{className:'mg'},
+      [['Overall Billable','76%'],['On Bench','4'],['Overallocated >90%','3'],['Optimal 70-90%','5']].map(function(kv){
+        return h('div',{key:kv[0],className:'mc'},h('div',{className:'ml'},kv[0]),h('div',{className:'mv'},kv[1]));
+      })
+    ),
+    h('div',{className:'card',style:{marginBottom:14}},
+      h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-users','aria-hidden':'true'}),'Individual Utilisation')),
+      emps.map(function(emp){
+        return h('div',{key:emp.id,className:'ur'},
+          h('div',{className:'un'},emp.name),
+          h('div',{className:'ub'},h(UBar,{pct:emp.util})),
+          h('div',{className:'up',style:{color:emp.util===0?'#e24b4a':emp.util>=90?'#e9a318':'var(--ab)'}},emp.util+'%')
+        );
+      })
+    ),
+    h('div',{className:'card'},
+      h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-building','aria-hidden':'true'}),'By Department')),
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Department','Headcount','Avg Util','Bench'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,depts.map(function(d){
+          return h('tr',{key:d.d},
+            h('td',null,h('span',{style:{fontWeight:500}},d.d)),
+            h('td',null,d.n),
+            h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:8}},h('div',{className:'pw',style:{width:80}},h('div',{className:'pf pb2',style:{width:d.u+'%'}})),d.u+'%')),
+            h('td',null,h('span',{className:'pill p-bench'},d.b+' on bench'))
+          );
+        }))
+      )
+    )
+  );
+}
+
+/* SKILLS */
+function Skills(){
+  return h('div',null,
+    h('div',{className:'al al-w',style:{marginBottom:14}},
+      h('i',{className:'ti ti-alert-triangle'}),
+      h('div',null,h('div',{style:{fontWeight:600,fontSize:13}},'AI-Detected Skills Gaps'),h('div',{style:{fontSize:12,marginTop:2}},'SAP PP/APO and MuleSoft critically under-resourced vs open demands. Recommend L&D sprint or targeted hiring Q2 FY26.'))
+    ),
+    h('div',{className:'card'},
+      h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-certificate','aria-hidden':'true'}),'Skills Inventory & Gap Analysis')),
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Skill','Resources','Demand','Coverage','Status'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,SKILLS_DATA.map(function(s){
+          var cov=s.demand>0?Math.round(Math.min(100,(s.count/s.demand)*100)):100;
+          var sc=s.count===0?'p-red':s.count<s.demand?'p-bench':'p-green';
+          var sl=s.count===0?'GAP':s.count<s.demand?'Short':'Covered';
+          return h('tr',{key:s.name},
+            h('td',null,h('span',{style:{fontWeight:500}},s.name)),
+            h('td',null,s.count),h('td',null,s.demand),
+            h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:8}},h('div',{className:'pw',style:{width:80}},h('div',{className:'pf '+(s.count===0?'pr2':s.count<s.demand?'pw2':'pb2'),style:{width:cov+'%'}})),cov+'%')),
+            h('td',null,h('span',{className:'pill '+sc},sl))
+          );
+        }))
+      )
+    )
+  );
+}
+
+/* TIMESHEETS */
+function Timesheets(){
+  var _w=useState('2025-W20');var week=_w[0],setWeek=_w[1];
+  return h('div',null,
+    h('div',{className:'card',style:{marginBottom:14}},
+      h('div',{className:'card-hd'},
+        h('div',{className:'card-title'},h('i',{className:'ti ti-clock','aria-hidden':'true'}),'Timesheet Review'),
+        h('div',{style:{display:'flex',gap:9,alignItems:'center'}},
+          h('input',{type:'week',value:week,onChange:function(ev){setWeek(ev.target.value);},style:{padding:'5px 9px',border:'1px solid rgba(18,30,59,0.15)',borderRadius:'var(--r)',fontSize:12,fontFamily:'var(--fi)'}}),
+          h('button',{className:'btn-p btn-sm'},'Export')
+        )
+      ),
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Employee','Project','Mon','Tue','Wed','Thu','Fri','Total','Status'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,TS_ROWS.map(function(row){
+          var tot=row.days.reduce(function(a,b){return a+b;},0);
+          var cells=[
+            h('td',null,h('span',{style:{fontWeight:500}},row.emp)),
+            h('td',null,h('span',{style:{fontSize:11,color:'var(--mg)'}},row.proj))
+          ];
+          row.days.forEach(function(v,i){cells.push(React.createElement('td',{key:i,style:{textAlign:'center'}},v+'h'));});
+          cells.push(h('td',null,h('span',{style:{fontWeight:600}},tot+'h')));
+          cells.push(h('td',null,h(SBadge,{status:row.st})));
+          return React.createElement('tr',{key:row.emp},cells);
+        }))
+      )
+    ),
+    h('div',{className:'al al-i'},
+      h('i',{className:'ti ti-info-circle'}),
+      h('div',null,h('strong',null,'AI Insight: '),"This week\u2019s billable hours total 196h vs target 200h (98%). Sneha Patel is at 60% utilisation \u2014 AI recommends top-up allocation on Mahindra SF Rollout.")
+    )
+  );
+}
+
+/* ADMIN - Resource Master */
+function AdminRes(props){
+  var emps=props.emps,setEmps=props.setEmps,toast=props.toast;
+  var blank={name:'',role:'',dept:'Platform',loc:'Bengaluru',exp:1,grade:'L2',skills:'',empId:'',util:0,bench:true,status:'bench',project:null,rating:4.0,join:'2025-01'};
+  var _sa=useState(false);var showAdd=_sa[0],setShowAdd=_sa[1];
+  var _ee=useState(null);var editEmp=_ee[0],setEditEmp=_ee[1];
+  var _fm=useState(blank);var form=_fm[0],setForm=_fm[1];
+  function handle(ev){var n=ev.target.name,v=ev.target.value;setForm(function(f){var x=Object.assign({},f);x[n]=v;return x;});}
+  function save(){
+    var skillArr=form.skills.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    var obj=Object.assign({},form,{skills:skillArr,exp:Number(form.exp)});
+    if(editEmp){setEmps(function(prev){return prev.map(function(e){return e.id===editEmp.id?Object.assign({},e,obj):e;});});toast('Resource updated.');}
+    else{setEmps(function(prev){return prev.concat([Object.assign({},obj,{id:Date.now()})]);});toast('Resource added.');}
+    setShowAdd(false);setEditEmp(null);setForm(blank);
+  }
+  function del(id){if(window.confirm('Delete this resource?')){setEmps(function(prev){return prev.filter(function(e){return e.id!==id;});});toast('Deleted.');}}
+  function startEdit(emp){setEditEmp(emp);setForm(Object.assign({},emp,{skills:emp.skills.join(', ')}));setShowAdd(true);}
+  return h('div',null,
+    h('div',{className:'card-hd'},
+      h('div',{className:'card-title'},h('i',{className:'ti ti-users-plus'}),'Resource Master'),
+      h('button',{className:'btn-p btn-sm',onClick:function(){setEditEmp(null);setForm(blank);setShowAdd(true);}},'+ Add Resource')
+    ),
+    showAdd&&h('div',{className:'card',style:{marginBottom:14,border:'1px solid rgba(63,117,163,0.3)'}},
+      h('div',{style:{fontWeight:600,marginBottom:12}},editEmp?'Edit Resource':'New Resource'),
+      h('div',{className:'fr3'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Full Name *'),h('input',{className:'fi2',name:'name',value:form.name,onChange:handle,placeholder:'Full name'})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Role *'),h('input',{className:'fi2',name:'role',value:form.role,onChange:handle,placeholder:'e.g. SAP FICO Consultant'})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Emp ID'),h('input',{className:'fi2',name:'empId',value:form.empId,onChange:handle,placeholder:'EBS013'}))
+      ),
+      h('div',{className:'fr3'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Dept'),h('select',{className:'fs',name:'dept',value:form.dept,onChange:handle},['Platform','Digital','Advisory','HR','Finance'].map(function(r){return h('option',{key:r},r);}))),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Location'),h('select',{className:'fs',name:'loc',value:form.loc,onChange:handle},['Bengaluru','Mumbai','Hyderabad','Pune','Delhi','Chennai'].map(function(r){return h('option',{key:r},r);}))),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Grade'),h('select',{className:'fs',name:'grade',value:form.grade,onChange:handle},['L1','L2','L3','L4','L5','L6'].map(function(r){return h('option',{key:r},r);})))
+      ),
+      h('div',{className:'fr'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Experience (yrs)'),h('input',{className:'fi2',name:'exp',type:'number',min:0,max:30,value:form.exp,onChange:handle})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Join Date'),h('input',{className:'fi2',name:'join',type:'month',value:form.join,onChange:handle}))
+      ),
+      h('div',{className:'fg'},h('label',{className:'fl'},'Skills (comma-separated)'),h('input',{className:'fi2',name:'skills',value:form.skills,onChange:handle,placeholder:'SAP FICO, GL, AR'})),
+      h('div',{style:{display:'flex',gap:9,marginTop:8}},
+        h('button',{className:'btn-p btn-sm',onClick:save},editEmp?'Update':'Add Resource'),
+        h('button',{className:'btn-s btn-sm',onClick:function(){setShowAdd(false);setEditEmp(null);}},'Cancel')
+      )
+    ),
+    h('div',{className:'card'},
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['ID','Name','Role','Dept','Loc','Grade','Status','Actions'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,emps.map(function(emp){
+          return h('tr',{key:emp.id},
+            h('td',null,h('span',{style:{fontFamily:'monospace',fontSize:11}},emp.empId||'–')),
+            h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:7}},h(Av,{name:emp.name,size:24}),emp.name)),
+            h('td',null,h('span',{style:{fontSize:12}},emp.role)),
+            h('td',null,emp.dept),h('td',null,emp.loc),h('td',null,emp.grade||'–'),
+            h('td',null,h(SBadge,{status:emp.status})),
+            h('td',null,h('div',{style:{display:'flex',gap:6}},
+              h('button',{className:'btn-s btn-sm',onClick:function(){startEdit(emp);}},'\u270F Edit'),
+              h('button',{className:'btn-dan btn-sm',onClick:function(){del(emp.id);}},'\u{1F5D1}')
+            ))
+          );
+        }))
+      )
+    )
+  );
+}
+
+/* ADMIN - Project Master */
+function AdminProj(props){
+  var projects=props.projects,setProjects=props.setProjects,toast=props.toast;
+  var blank={name:'',client:'',platform:'SAP S4HANA',phase:'Blueprint',start:'2025-01',end:'2025-12',needed:4,rev:1.0,status:'on-track',pm:''};
+  var _sa=useState(false);var showAdd=_sa[0],setShowAdd=_sa[1];
+  var _ep=useState(null);var editP=_ep[0],setEditP=_ep[1];
+  var _fm=useState(blank);var form=_fm[0],setForm=_fm[1];
+  function handle(ev){var n=ev.target.name,v=ev.target.value;setForm(function(f){var x=Object.assign({},f);x[n]=v;return x;});}
+  function save(){
+    var obj=Object.assign({},form,{needed:Number(form.needed),rev:Number(form.rev)});
+    if(editP){setProjects(function(prev){return prev.map(function(p){return p.id===editP.id?Object.assign({},p,obj):p;});});toast('Project updated.');}
+    else{setProjects(function(prev){return prev.concat([Object.assign({},obj,{id:Date.now(),staffed:0})]);});toast('Project added.');}
+    setShowAdd(false);setEditP(null);setForm(blank);
+  }
+  function del(id){if(window.confirm('Delete project?')){setProjects(function(prev){return prev.filter(function(p){return p.id!==id;});});toast('Deleted.');}}
+  function startEdit(p){setEditP(p);setForm(Object.assign({},p));setShowAdd(true);}
+  return h('div',null,
+    h('div',{className:'card-hd'},
+      h('div',{className:'card-title'},h('i',{className:'ti ti-briefcase'}),'Project Master'),
+      h('button',{className:'btn-p btn-sm',onClick:function(){setEditP(null);setForm(blank);setShowAdd(true);}},'+ Add Project')
+    ),
+    showAdd&&h('div',{className:'card',style:{marginBottom:14,border:'1px solid rgba(63,117,163,0.3)'}},
+      h('div',{style:{fontWeight:600,marginBottom:12}},editP?'Edit Project':'New Project'),
+      h('div',{className:'fr'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Project Name *'),h('input',{className:'fi2',name:'name',value:form.name,onChange:handle,placeholder:'Project name'})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Client *'),h('input',{className:'fi2',name:'client',value:form.client,onChange:handle,placeholder:'Client name'}))
+      ),
+      h('div',{className:'fr3'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Platform'),h('select',{className:'fs',name:'platform',value:form.platform,onChange:handle},['SAP S4HANA','Salesforce','Workday','SuccessFactors','Digital Engineering','Advisory'].map(function(r){return h('option',{key:r},r);}))),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Phase'),h('select',{className:'fs',name:'phase',value:form.phase,onChange:handle},['Prepare','Blueprint','Realise','UAT','Deploy','Support','Assess','Config','Execution'].map(function(r){return h('option',{key:r},r);}))),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Status'),h('select',{className:'fs',name:'status',value:form.status,onChange:handle},['on-track','at-risk','completed','on-hold'].map(function(r){return h('option',{key:r},r);})))
+      ),
+      h('div',{className:'fr3'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Start'),h('input',{className:'fi2',name:'start',type:'month',value:form.start,onChange:handle})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'End'),h('input',{className:'fi2',name:'end',type:'month',value:form.end,onChange:handle})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'PM Name'),h('input',{className:'fi2',name:'pm',value:form.pm,onChange:handle,placeholder:'e.g. Deepa K.'}))
+      ),
+      h('div',{className:'fr'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Resources Needed'),h('input',{className:'fi2',name:'needed',type:'number',min:1,value:form.needed,onChange:handle})),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Revenue (Cr)'),h('input',{className:'fi2',name:'rev',type:'number',step:0.1,min:0,value:form.rev,onChange:handle}))
+      ),
+      h('div',{style:{display:'flex',gap:9,marginTop:8}},
+        h('button',{className:'btn-p btn-sm',onClick:save},editP?'Update':'Add Project'),
+        h('button',{className:'btn-s btn-sm',onClick:function(){setShowAdd(false);setEditP(null);}},'Cancel')
+      )
+    ),
+    h('div',{className:'card'},
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Project','Client','Platform','Phase','Staffed/Need','Rev','Status','Actions'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,projects.map(function(p){
+          return h('tr',{key:p.id},
+            h('td',null,h('span',{style:{fontWeight:500}},p.name)),
+            h('td',null,p.client),
+            h('td',null,h('span',{className:'pill p-sap'},p.platform)),
+            h('td',null,p.phase),
+            h('td',null,p.staffed+' / '+p.needed),
+            h('td',null,'\u20B9'+p.rev+'Cr'),
+            h('td',null,h(SBadge,{status:p.status})),
+            h('td',null,h('div',{style:{display:'flex',gap:6}},
+              h('button',{className:'btn-s btn-sm',onClick:function(){startEdit(p);}},'\u270F'),
+              h('button',{className:'btn-dan btn-sm',onClick:function(){del(p.id);}},'\u{1F5D1}')
+            ))
+          );
+        }))
+      )
+    )
+  );
+}
+
+/* ADMIN - Demand Master */
+function AdminDemand(props){
+  var demands=props.demands,setDemands=props.setDemands,projects=props.projects,toast=props.toast;
+  var blank={project:'',role:'',skills:'',priority:'medium',needed_by:'2025-07-01',duration:'3 months',filled:false};
+  var _sa=useState(false);var showAdd=_sa[0],setShowAdd=_sa[1];
+  var _fm=useState(blank);var form=_fm[0],setForm=_fm[1];
+  function handle(ev){var n=ev.target.name,v=ev.target.value;setForm(function(f){var x=Object.assign({},f);x[n]=v;return x;});}
+  function save(){
+    var skillArr=form.skills.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    setDemands(function(prev){return prev.concat([Object.assign({},form,{id:Date.now(),skills:skillArr,filled:false})]);});
+    toast('Demand added.');setShowAdd(false);setForm(blank);
+  }
+  function del(id){setDemands(function(prev){return prev.filter(function(d){return d.id!==id;});});toast('Demand removed.');}
+  function toggle(id){setDemands(function(prev){return prev.map(function(d){return d.id===id?Object.assign({},d,{filled:!d.filled}):d;});});toast('Status updated.');}
+  return h('div',null,
+    h('div',{className:'card-hd'},
+      h('div',{className:'card-title'},h('i',{className:'ti ti-flame'}),'Demand Pipeline'),
+      h('button',{className:'btn-p btn-sm',onClick:function(){setShowAdd(!showAdd);}},showAdd?'Cancel':'+ Add Demand')
+    ),
+    showAdd&&h('div',{className:'card',style:{marginBottom:14,border:'1px solid rgba(63,117,163,0.3)'}},
+      h('div',{style:{fontWeight:600,marginBottom:12}},'New Demand'),
+      h('div',{className:'fr'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Project'),h('select',{className:'fs',name:'project',value:form.project,onChange:handle},h('option',{value:''},'-- Select --'),projects.map(function(p){return h('option',{key:p.id,value:p.name},p.name);}))),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Role *'),h('input',{className:'fi2',name:'role',value:form.role,onChange:handle,placeholder:'e.g. SAP PP Consultant'}))
+      ),
+      h('div',{className:'fr'},
+        h('div',{className:'fg'},h('label',{className:'fl'},'Priority'),h('select',{className:'fs',name:'priority',value:form.priority,onChange:handle},['critical','high','medium','low'].map(function(r){return h('option',{key:r},r);}))),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Needed By'),h('input',{className:'fi2',name:'needed_by',type:'date',value:form.needed_by,onChange:handle}))
+      ),
+      h('div',{className:'fg'},h('label',{className:'fl'},'Required Skills (comma-separated)'),h('input',{className:'fi2',name:'skills',value:form.skills,onChange:handle,placeholder:'SAP PP, MRP, APO'})),
+      h('div',{className:'fg'},h('label',{className:'fl'},'Duration'),h('input',{className:'fi2',name:'duration',value:form.duration,onChange:handle,placeholder:'e.g. 4 months'})),
+      h('div',{style:{display:'flex',gap:9,marginTop:8}},h('button',{className:'btn-p btn-sm',onClick:save},'Add Demand'),h('button',{className:'btn-s btn-sm',onClick:function(){setShowAdd(false);}},'Cancel'))
+    ),
+    h('div',{className:'card'},
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Role','Project','Priority','Needed By','Duration','Status','Actions'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,demands.map(function(d){
+          return h('tr',{key:d.id},
+            h('td',null,h('span',{style:{fontWeight:500}},d.role)),
+            h('td',null,d.project),
+            h('td',null,h('span',{className:'pill '+(d.priority==='critical'?'p-red':d.priority==='high'?'p-bench':'p-blue')},d.priority)),
+            h('td',null,d.needed_by),h('td',null,d.duration),
+            h('td',null,h(SBadge,{status:d.filled?'allocated':'bench'})),
+            h('td',null,h('div',{style:{display:'flex',gap:6}},
+              h('button',{className:d.filled?'btn-s btn-sm':'btn-suc btn-sm',onClick:function(){toggle(d.id);}},d.filled?'Reopen':'Mark Filled'),
+              h('button',{className:'btn-dan btn-sm',onClick:function(){del(d.id);}},'\u{1F5D1}')
+            ))
+          );
+        }))
+      )
+    )
+  );
+}
+
+/* ADMIN - Allocations */
+function AdminAlloc(props){
+  var emps=props.emps,projects=props.projects,onAllocate=props.onAllocate,onDeallocate=props.onDeallocate;
+  var _se=useState('');var selEmp=_se[0],setSelEmp=_se[1];
+  var _sa=useState(false);var showA=_sa[0],setShowA=_sa[1];
+  var emp=emps.find(function(e){return e.id===Number(selEmp);});
+  var allocated=emps.filter(function(e){return !e.bench;});
+  return h('div',null,
+    h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-arrows-exchange'}),'Allocation Management')),
+    h('div',{className:'grid2',style:{marginBottom:14}},
+      h('div',{className:'card'},
+        h('div',{style:{fontWeight:600,fontSize:13,marginBottom:10}},'Allocate from Bench'),
+        h('div',{className:'fg'},h('label',{className:'fl'},'Select Bench Resource'),h('select',{className:'fs',value:selEmp,onChange:function(ev){setSelEmp(ev.target.value);}},
+          h('option',{value:''},'-- Select --'),
+          emps.filter(function(e){return e.bench;}).map(function(e){return h('option',{key:e.id,value:e.id},e.name+' \u2014 '+e.role);})
+        )),
+        emp&&h('div',{style:{marginTop:10}},
+          h('div',{style:{display:'flex',alignItems:'center',gap:10,marginBottom:10}},
+            h(Av,{name:emp.name,size:32,bg:'#e9a318'}),
+            h('div',null,h('div',{style:{fontWeight:600,fontSize:13}},emp.name),h('div',{style:{fontSize:11,color:'var(--mg)'}},emp.role+' \u00B7 '+emp.exp+'yr'))
+          ),
+          h('button',{className:'btn-suc',style:{width:'100%',padding:'9px'},onClick:function(){setShowA(true);}},'\u2714 Allocate to Project')
+        )
+      ),
+      h('div',{className:'card'},
+        h('div',{style:{fontWeight:600,fontSize:13,marginBottom:10}},'Bench (',emps.filter(function(e){return e.bench;}).length,')'),
+        emps.filter(function(e){return e.bench;}).length===0
+          ?h('div',{className:'al al-s'},h('i',{className:'ti ti-check'}),h('div',null,'All resources allocated.'))
+          :emps.filter(function(e){return e.bench;}).map(function(e){
+              return h('div',{key:e.id,style:{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'8px 0',borderTop:'1px solid rgba(18,30,59,0.06)'}},
+                h('div',{style:{display:'flex',alignItems:'center',gap:8}},h(Av,{name:e.name,size:26,bg:'#e9a318'}),h('div',null,h('div',{style:{fontSize:12,fontWeight:500}},e.name),h('div',{style:{fontSize:10,color:'var(--mg)'}},e.role))),
+                h('span',{className:'pill p-bench'},'Bench')
+              );
+            })
+      )
+    ),
+    h('div',{className:'card'},
+      h('div',{style:{fontWeight:600,fontSize:13,marginBottom:12}},'Currently Allocated (',allocated.length,')'),
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Resource','Role','Project','Util','Action'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,allocated.map(function(e){
+          return h('tr',{key:e.id},
+            h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:7}},h(Av,{name:e.name,size:26}),e.name)),
+            h('td',null,h('span',{style:{fontSize:12}},e.role)),
+            h('td',null,h('span',{style:{fontSize:12}},e.project||'\u2013')),
+            h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:7}},h('div',{className:'pw',style:{width:60}},h('div',{className:'pf '+(e.util>=90?'pw2':'pb2'),style:{width:e.util+'%'}})),e.util+'%')),
+            h('td',null,h('button',{className:'btn-dan btn-sm',onClick:function(){onDeallocate(e.id,'Admin deallocation');}},'\u2190 Deallocate'))
+          );
+        }))
+      )
+    ),
+    showA&&emp&&h(AllocModal,{emp:emp,projects:projects,onAllocate:function(eid,pid,u){onAllocate(eid,pid,u);setShowA(false);setSelEmp('');},onClose:function(){setShowA(false);}})
+  );
+}
+
+/* ADMIN - Users */
+function AdminUsers(props){
+  var toast=props.toast;
+  var _u=useState(DEMO_USERS.map(function(u,i){return Object.assign({},u,{id:i+1,active:true});}));
+  var users=_u[0],setUsers=_u[1];
+  function toggle(id){setUsers(function(prev){return prev.map(function(u){return u.id===id?Object.assign({},u,{active:!u.active}):u;});});toast('User status updated.');}
+  return h('div',null,
+    h('div',{className:'card-hd'},h('div',{className:'card-title'},h('i',{className:'ti ti-shield-lock'}),'User Management')),
+    h('div',{className:'card'},
+      h('table',{className:'dt'},
+        h('thead',null,h('tr',null,['Name','Email','Role','Dept','Status','Action'].map(function(c){return h('th',{key:c},c);}))),
+        h('tbody',null,users.map(function(u){
+          return h('tr',{key:u.id},
+            h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:7}},h(Av,{name:u.name,size:26}),u.name)),
+            h('td',null,h('span',{style:{fontSize:12,color:'var(--ab)'}},u.email)),
+            h('td',null,h('span',{className:'pill'},u.role)),
+            h('td',null,u.dept),
+            h('td',null,h('span',{className:'pill '+(u.active?'p-green':'p-bench')},u.active?'Active':'Inactive')),
+            h('td',null,h('button',{className:u.active?'btn-dan btn-sm':'btn-suc btn-sm',onClick:function(){toggle(u.id);}},u.active?'Deactivate':'Activate'))
+          );
+        }))
+      )
+    )
+  );
+}
+
+/* ADMIN PAGE wrapper */
+function AdminPage(props){
+  var emps=props.emps,setEmps=props.setEmps,projects=props.projects,setProjects=props.setProjects;
+  var demands=props.demands,setDemands=props.setDemands,onAllocate=props.onAllocate,onDeallocate=props.onDeallocate,toast=props.toast;
+  var _t=useState('resources');var tab=_t[0],setTab=_t[1];
+  var tabs=[['resources','Resource Master','ti-users-plus'],['projects','Project Master','ti-briefcase'],['demands','Demand Pipeline','ti-flame'],['allocations','Allocations','ti-arrows-exchange'],['users','Users','ti-shield-lock']];
+  var content={
+    resources:h(AdminRes,{emps:emps,setEmps:setEmps,toast:toast}),
+    projects: h(AdminProj,{projects:projects,setProjects:setProjects,toast:toast}),
+    demands:  h(AdminDemand,{demands:demands,setDemands:setDemands,projects:projects,toast:toast}),
+    allocations:h(AdminAlloc,{emps:emps,projects:projects,onAllocate:onAllocate,onDeallocate:onDeallocate}),
+    users:    h(AdminUsers,{toast:toast})
+  };
+  return h('div',null,
+    h('div',{className:'tab-bar'},
+      tabs.map(function(t){return h('div',{key:t[0],className:'tab'+(tab===t[0]?' active':''),onClick:function(){setTab(t[0]);}},h('i',{className:'ti '+t[2],style:{fontSize:13}}),t[1]);})
+    ),
+    content[tab]||null
+  );
+}
+
+/* ROOT APP */
+function App(){
+  var _u=useState(null);var user=_u[0],setUser=_u[1];
+  var _p=useState('dashboard');var page=_p[0],setPage=_p[1];
+  var _e=useState(initEmps);var emps=_e[0],setEmps=_e[1];
+  var _pr=useState(initProjects);var projects=_pr[0],setProjects=_pr[1];
+  var _d=useState(initDemands);var demands=_d[0],setDemands=_d[1];
+  var _t=useState('');var toastMsg=_t[0],setToastMsg=_t[1];
+
+  var isAdmin=user&&user.role==='Admin';
+  var canEdit=user&&(user.role==='Admin'||user.role==='Resource Manager'||user.role==='Delivery Head');
+
+  function toast(msg){setToastMsg(msg);}
+
+  function onAllocate(empId,projId,util){
+    var proj=projects.find(function(p){return p.id===projId;});
+    if(!proj)return;
+    setEmps(function(prev){return prev.map(function(e){return e.id===empId?Object.assign({},e,{bench:false,util:util,status:util>=70?'allocated':'partial',project:proj.name}):e;});});
+    setProjects(function(prev){return prev.map(function(p){return p.id===projId?Object.assign({},p,{staffed:p.staffed+1}):p;});});
+    toast('Resource allocated to '+proj.name+'.');
+  }
+  function onDeallocate(empId){
+    var emp=emps.find(function(e){return e.id===empId;});
+    var projName=emp&&emp.project;
+    setEmps(function(prev){return prev.map(function(e){return e.id===empId?Object.assign({},e,{bench:true,util:0,status:'bench',project:null}):e;});});
+    if(projName){
+      var proj=projects.find(function(p){return p.name===projName;});
+      if(proj){setProjects(function(prev){return prev.map(function(p){return p.id===proj.id?Object.assign({},p,{staffed:Math.max(0,p.staffed-1)}):p;});});}
+    }
+    toast('Resource moved to bench.');
+  }
+  function onFillDemand(demandId,empId){
+    var demand=demands.find(function(d){return d.id===demandId;});
+    if(demand){
+      var proj=projects.find(function(p){return p.name===demand.project;});
+      if(proj&&empId)onAllocate(empId,proj.id,100);
+    }
+    setDemands(function(prev){return prev.map(function(d){return d.id===demandId?Object.assign({},d,{filled:true}):d;});});
+    toast('Demand filled and resource allocated.');
+  }
+
+  var benchCount=emps.filter(function(e){return e.bench;}).length;
+
+  var NAV=[
+    {id:'dashboard',  icon:'ti-layout-dashboard',label:'Dashboard'},
+    {id:'resources',  icon:'ti-users',            label:'Resources'},
+    {id:'projects',   icon:'ti-briefcase',        label:'Projects & Demand'},
+    {id:'utilisation',icon:'ti-chart-bar',        label:'Utilisation'},
+    {id:'skills',     icon:'ti-certificate',      label:'Skills Registry'},
+    {id:'timesheets', icon:'ti-clock',            label:'Timesheets'}
+  ];
+  if(isAdmin) NAV.push({id:'admin',icon:'ti-settings',label:'Admin Panel'});
+
+  var TITLES={dashboard:['EBS Resource','Hub'],resources:['Resource','Pool'],projects:['Projects &','Pipeline'],utilisation:['Utilisation &','Bench'],skills:['Skills','Registry'],timesheets:['Timesheet','Management'],admin:['Admin','Panel']};
+
+  if(!user) return h(AuthScreen,{onAuth:function(u){setUser(u);}});
+
+  var titleParts=TITLES[page]||['EBS','Hub'];
+  var t1=titleParts[0], t2=titleParts[1];
+
+  var pageContent=null;
+  if(page==='dashboard') pageContent=h(Dashboard,{emps:emps,projects:projects,demands:demands});
+  else if(page==='resources') pageContent=h(Resources,{emps:emps,projects:projects,onAllocate:onAllocate,onDeallocate:onDeallocate,canEdit:canEdit});
+  else if(page==='projects') pageContent=h(ProjectsPage,{projects:projects,demands:demands,emps:emps,onFillDemand:onFillDemand});
+  else if(page==='utilisation') pageContent=h(Utilisation,{emps:emps});
+  else if(page==='skills') pageContent=h(Skills,null);
+  else if(page==='timesheets') pageContent=h(Timesheets,null);
+  else if(page==='admin'&&isAdmin) pageContent=h(AdminPage,{emps:emps,setEmps:setEmps,projects:projects,setProjects:setProjects,demands:demands,setDemands:setDemands,onAllocate:onAllocate,onDeallocate:onDeallocate,toast:toast});
+  else pageContent=h(Dashboard,{emps:emps,projects:projects,demands:demands});
+
+  return h('div',{className:'app'},
+    h('nav',{className:'sidebar',role:'navigation','aria-label':'Main navigation'},
+      h('div',{className:'sb-logo'},
+        h(Logo,{variant:'lightblue',height:32}),
+        h('div',{className:'sb-tagline'},'Resource Hub')
+      ),
+      h('div',{className:'nav-sec'},'Modules'),
+      NAV.map(function(n){
+        return h('div',{key:n.id,className:'nav-item'+(page===n.id?' active':''),onClick:function(){setPage(n.id);},role:'button',tabIndex:0,
+            onKeyDown:function(ev){if(ev.key==='Enter'||ev.key===' ')setPage(n.id);}},
+          h('i',{className:'ti '+n.icon,'aria-hidden':'true'}),
+          h('span',null,n.label),
+          n.id==='resources'&&benchCount>0&&h('span',{className:'notif'},benchCount)
+        );
+      }),
+      h('div',{className:'sb-footer'},
+        h('div',{className:'user-pill'},
+          h('div',{className:'user-av'},(user.name&&user.name[0]||'U').toUpperCase()),
+          h('div',null,h('div',{className:'user-nm'},user.name),h('div',{className:'user-rl'},user.role||'User'))
+        ),
+        h('button',{className:'logout-btn',onClick:function(){setUser(null);setPage('dashboard');}},'Sign out')
+      )
+    ),
+    h('div',{className:'main'},
+      h('header',{className:'topbar',role:'banner'},
+        h('div',{style:{display:'flex',alignItems:'center',gap:14}},
+          h('div',{className:'page-title'},t1+' ',h('em',null,t2))
+        ),
+        h('div',{className:'topbar-right'},
+          isAdmin&&h('span',{className:'pill p-red',style:{fontSize:11}},'ADMIN'),
+          h('div',{className:'tb-badge'},h('i',{className:'ti ti-map-pin','aria-hidden':'true'}),' India \u00B7 FY25\u201326'),
+          h('div',{className:'tb-badge'},h('i',{className:'ti ti-calendar','aria-hidden':'true'}),' May 2025'),
+          h('button',{className:'ai-btn',onClick:function(){setPage('dashboard');}},h('i',{className:'ti ti-brain','aria-hidden':'true'}),' AI Assist')
+        )
+      ),
+      h('main',{className:'content',role:'main'},pageContent)
+    ),
+    toastMsg&&h(Toast,{msg:toastMsg,onDone:function(){setToastMsg('');}})
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
